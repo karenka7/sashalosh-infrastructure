@@ -4,6 +4,9 @@ import * as cloudfront from 'aws-cdk-lib/aws-cloudfront';
 import * as origins from 'aws-cdk-lib/aws-cloudfront-origins';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import { Construct } from 'constructs';
+import * as acm from 'aws-cdk-lib/aws-certificatemanager';
+import * as route53 from 'aws-cdk-lib/aws-route53';
+import * as targets from 'aws-cdk-lib/aws-route53-targets';
 
 export class SashaloshInfrastructureStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -18,7 +21,18 @@ export class SashaloshInfrastructureStack extends cdk.Stack {
       autoDeleteObjects: false,
     });
 
+    const hostedZone = route53.HostedZone.fromLookup(this, 'HostedZone', {
+      domainName: 'sashalosh.shop',
+    });
+
+    const certificate = new acm.Certificate(this, 'WebsiteCertificate', {
+      domainName: 'sashalosh.shop',
+      validation: acm.CertificateValidation.fromDns(hostedZone),
+    });
+
     const distribution = new cloudfront.Distribution(this, 'WebsiteDistribution', {
+      certificate,
+      domainNames: ['sashalosh.shop'],
       defaultRootObject: 'index.html',
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(websiteBucket),
@@ -27,6 +41,14 @@ export class SashaloshInfrastructureStack extends cdk.Stack {
         cachedMethods: cloudfront.CachedMethods.CACHE_GET_HEAD_OPTIONS,
         compress: true,
       },
+    });
+
+    new route53.ARecord(this, 'RootAliasRecord', {
+      zone: hostedZone,
+      recordName: 'sashalosh.shop',
+      target: route53.RecordTarget.fromAlias(
+        new targets.CloudFrontTarget(distribution)
+      ),
     });
 
     new CfnOutput(this, 'WebsiteBucketName', {
