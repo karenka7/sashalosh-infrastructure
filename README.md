@@ -6,7 +6,7 @@ The infrastructure is implemented using AWS CDK and provisions the AWS resources
 
 Infrastructure changes are continuously validated using GitHub Actions, with OpenID Connect (OIDC) authentication to AWS for secure, credential-free CI.
 
-The project emphasizes repeatable infrastructure deployments, secure-by-default infrastructure, operational clarity, and high-quality engineering documentation.
+The project maintains secure cloud infrastructure, CI/CD deployments, and high-quality engineering documentation.
 
 # Repository Structure
 

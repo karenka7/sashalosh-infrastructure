@@ -45,3 +45,20 @@ jobs:
 
       - name: CDK Synth
         run: npx cdk synth
+
+      - name: Upload CDK cloud assembly
+        uses: actions/upload-artifact@v7
+        with:
+          name: cdk-out
+          path: cdk.out
+          retention-days: 14
+
+      - name: CDK Diff
+        run: npx cdk diff --no-color 2>&1 | tee cdk-diff.txt
+
+      - name: Upload CDK diff
+        uses: actions/upload-artifact@v7
+        with:
+          name: cdk-diff
+          path: cdk-diff.txt
+          retention-days: 14
