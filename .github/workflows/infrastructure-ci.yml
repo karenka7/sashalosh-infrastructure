@@ -43,6 +43,5 @@ jobs:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
-      - name: Synthesize CloudFormation
+      - name: CDK Synth
         run: npx cdk synth
-        
