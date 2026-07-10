@@ -4,12 +4,17 @@ This repository contains the Infrastructure as Code (IaC) and supporting enginee
 
 The infrastructure is implemented using AWS CDK and provisions the AWS resources required to securely host and deliver the website.
 
-The project emphasizes repeatable deployments, secure-by-default infrastructure, operational clarity, and high-quality engineering documentation.
+Infrastructure changes are continuously validated using GitHub Actions, with OpenID Connect (OIDC) authentication to AWS for secure, credential-free CI.
+
+The project emphasizes repeatable infrastructure deployments, secure-by-default infrastructure, operational clarity, and high-quality engineering documentation.
 
 # Repository Structure
 
 ```text
 sashalosh-infrastructure/
+│
+├── .github/
+│   └── workflows/                # GitHub Actions workflows
 │
 ├── bin/                          # CDK application entry point
 │
@@ -40,11 +45,8 @@ sashalosh-infrastructure/
 │
 ├── test/                         # CDK tests
 │
-├── .github/
-│   └── workflows/                # GitHub Actions workflows
-│
-├── package.json
-├── cdk.json
-├── tsconfig.json
+├── package.json                  # Project metadata, dependencies, and npm scripts
+├── cdk.json                      # CDK application configuration and entry point
+├── tsconfig.json                 # TypeScript compiler configuration
 └── README.md
 ```
