@@ -5,6 +5,7 @@ import { SashaloshInfrastructureStack } from '../lib/stacks/sashalosh-infrastruc
 const app = new cdk.App();
 
 new SashaloshInfrastructureStack(app, 'SashaloshInfrastructureStack', {
+  deploymentEnvironment: 'prod',
   env: {
     account: process.env.CDK_DEFAULT_ACCOUNT,
     region: 'us-east-1',

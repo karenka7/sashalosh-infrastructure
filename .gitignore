@@ -9,3 +9,4 @@ cdk.out
 
 # compiler output
 dist/
+cdk.context.json

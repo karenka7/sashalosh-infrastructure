@@ -8,11 +8,18 @@ import * as acm from 'aws-cdk-lib/aws-certificatemanager';
 import * as route53 from 'aws-cdk-lib/aws-route53';
 import * as targets from 'aws-cdk-lib/aws-route53-targets';
 
+export interface SashaloshInfrastructureStackProps extends cdk.StackProps {
+  deploymentEnvironment: string;
+}
+
 export class SashaloshInfrastructureStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+  constructor(scope: Construct, id: string, props: SashaloshInfrastructureStackProps) {
     super(scope, id, props);
 
+    const environment = props.deploymentEnvironment;
+
     const websiteBucket = new s3.Bucket(this, 'WebsiteBucket', {
+      bucketName: `sashalosh-shop-web-${environment}-${this.account}`,
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
       encryption: s3.BucketEncryption.S3_MANAGED,
       enforceSSL: true,
